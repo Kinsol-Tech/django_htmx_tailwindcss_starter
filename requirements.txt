@@ -1,0 +1,3 @@
+# Django 5.2 is an LTS release (security fixes until April 2028).
+# This range picks up 5.2.x security patches but never jumps to a new feature release.
+Django>=5.2.19,<5.3

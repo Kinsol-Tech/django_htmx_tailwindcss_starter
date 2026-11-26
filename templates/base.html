@@ -10,10 +10,13 @@
     <title>Django + Tailwind CSS + Flowbite</title>
 
     <link rel="stylesheet" href="{% static 'src/output.css' %}">
-    
+    <script src="https://cdn.jsdelivr.net/npm/htmx.org@2.0.11/dist/htmx.min.js"
+        integrity="sha384-2OatzQy1H+Zd/IIrjr1TcuDGqLXeHhbooAyJY1KdQMKnr4LZ22k31GBLdYKHmVjg"
+        crossorigin="anonymous"></script>
 </head>
 
-<body class="bg-green-50">
+<!-- hx-headers sends Django's CSRF token with every HTMX request, so POST/PUT/PATCH/DELETE aren't rejected with 403. -->
+<body class="bg-green-50" hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'>
     <div class="container mx-auto mt-4">
         {% block content %}
         {% endblock content %}

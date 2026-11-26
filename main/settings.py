@@ -116,6 +116,10 @@ USE_TZ = True
 
 STATIC_URL = "static/"
 
+# The project-level static/ folder (Tailwind's output.css lives here). Django only
+# searches app folders by default, so this one has to be listed explicitly.
+STATICFILES_DIRS = [BASE_DIR / "static"]
+
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
 
